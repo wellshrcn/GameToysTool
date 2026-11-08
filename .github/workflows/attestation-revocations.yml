@@ -1,0 +1,30 @@
+name: Refresh Android attestation revocations
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2-59/5 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: attestation-revocations-production
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository_id == '733034650' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Read trusted workflow source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, verified upstream commit
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/attestation-relay/
+      - name: Fetch official list and push authenticated update
+        env:
+          ATTESTATION_RELAY_SIGNING_KEY_B64: ${{ secrets.ATTESTATION_RELAY_SIGNING_KEY_B64 }}
+        run: python3 tools/attestation-relay/sender.py
