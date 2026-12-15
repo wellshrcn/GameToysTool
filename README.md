@@ -32,6 +32,8 @@
 
 遇到连接问题，请在「设备连接」页点击「上传设备日志」，再到 QQ 群 **1007959399** 反馈。附上设备型号、软件版本和问题发生时间，方便定位日志。
 
-## 脚本教程
+## 教程
 
 [用《天国：拯救 2》制作血量联动脚本 · 视频、AI 提示词与示例脚本](./tutorial/README.md)
+
+[给 AI 的本机 CLI 使用指南](./tutorial/cli-for-ai.md) · [复制给 AI 的 Markdown 原文](https://raw.githubusercontent.com/wellshrcn/GameToysTool/main/tutorial/cli-for-ai.md)

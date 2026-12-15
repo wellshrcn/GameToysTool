@@ -8,6 +8,7 @@
 
 |想做什么|打开这里|
 |---|---|
+|让 AI 调用 W-Toys 本机 CLI 编写、调试脚本|[AI 智能体 CLI 使用指南](./cli-for-ai.md) · [Markdown 原文](https://raw.githubusercontent.com/wellshrcn/GameToysTool/main/tutorial/cli-for-ai.md)|
 |让 AI 协助查基址、算每一级偏移|[五轮可复制提示词和核对方法](./ai-prompts.md)|
 |边看边填两个指针模板|[模块名、整行特征码和两组偏移](./ai-prompts.md#本次试读用的两组参数)|
 |直接看完成的蓝图|[案例添加步骤](../examples/kcd2-health/README.md) · [下载案例 JSON](https://github.com/wellshrcn/GameToysTool/raw/refs/heads/main/examples/kcd2-health/kcd2-health.create.json)|
