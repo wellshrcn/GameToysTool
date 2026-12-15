@@ -1,0 +1,164 @@
+{
+  "action": "create",
+  "file": "kcd2-health.lua",
+  "revision": 0,
+  "metadata": {
+    "appName": "天国：拯救 2 · 血量实时联动",
+    "downloadUrl": "https://store.steampowered.com/app/1771300/Kingdom_Come_Deliverance_II/",
+    "version": "Steam 版",
+    "description": "实时显示生命值，缺血比例越高，反馈越强",
+    "remark": "进入存档后先试读当前血量和上限。"
+  },
+  "source": "return function(previous, current)\n    local memo, invalidate = sdk.nodeScope()\n    local n1 = memo(1, function() return sdk.source(1) end)\n    local n2 = memo(2, function() return sdk.source(2) end)\n    local n3 = memo(3, function() return ((0 == n2()) and 0 or (0 + (n1() - n2()) * (100 - 0) / (0 - n2()))) end)\n    sdk.report(\"当前血量\", n1(), \"bottom\")\n    sdk.triggerEvent(\"缺血反馈\", n3(), 0, \"\", 1)\n    return 0\nend",
+  "blueprint": {
+    "mode": "graph",
+    "graph": {
+      "version": 1,
+      "nodes": [
+        {
+          "id": 1,
+          "kind": "sourcePointer",
+          "x": -24,
+          "y": 32,
+          "values": {},
+          "body": "",
+          "binding": {
+            "configMode": "feature",
+            "featureOffset": 0,
+            "featurePattern": "48 8B 05 ?? ?? ?? ?? 48 8B 8F 78 02 00 00 48 8B B0 F8 00 00 00 48 85 C9 74 29 48 8B 01 FF 50 38",
+            "feed": "",
+            "intervalMs": 80,
+            "kind": "pointer",
+            "module": "WHGame.DLL",
+            "offset": 0,
+            "offsets": [
+              8,
+              136,
+              2624,
+              1640,
+              1800
+            ],
+            "processName": "KingdomCome",
+            "scalar": "f32"
+          }
+        },
+        {
+          "id": 2,
+          "kind": "sourcePointer",
+          "x": -24,
+          "y": 336,
+          "values": {},
+          "body": "",
+          "binding": {
+            "configMode": "feature",
+            "featureOffset": 0,
+            "featurePattern": "48 8B 05 ?? ?? ?? ?? 48 8B 8F 78 02 00 00 48 8B B0 F8 00 00 00 48 85 C9 74 29 48 8B 01 FF 50 38",
+            "feed": "",
+            "intervalMs": 200,
+            "kind": "pointer",
+            "module": "WHGame.DLL",
+            "offset": 0,
+            "offsets": [
+              8,
+              136,
+              2624,
+              1640,
+              2536
+            ],
+            "processName": "KingdomCome",
+            "scalar": "f32"
+          }
+        },
+        {
+          "id": 3,
+          "kind": "mapRange",
+          "x": 224,
+          "y": 232,
+          "values": {
+            "srcMax": 0
+          },
+          "body": ""
+        },
+        {
+          "id": 4,
+          "kind": "report",
+          "x": 480,
+          "y": 32,
+          "values": {
+            "name": "当前血量"
+          },
+          "body": ""
+        },
+        {
+          "id": 5,
+          "kind": "triggerOutput",
+          "x": 728,
+          "y": 32,
+          "values": {
+            "name": "缺血反馈",
+            "durationSec": 0
+          },
+          "body": ""
+        }
+      ],
+      "links": [
+        {
+          "from": 1,
+          "output": "then",
+          "to": 4,
+          "input": "exec"
+        },
+        {
+          "from": 4,
+          "output": "then",
+          "to": 5,
+          "input": "exec"
+        },
+        {
+          "from": 1,
+          "output": "value",
+          "to": 4,
+          "input": "x"
+        },
+        {
+          "from": 1,
+          "output": "value",
+          "to": 3,
+          "input": "x"
+        },
+        {
+          "from": 2,
+          "output": "value",
+          "to": 3,
+          "input": "srcMin"
+        },
+        {
+          "from": 3,
+          "output": "value",
+          "to": 5,
+          "input": "strength"
+        }
+      ]
+    }
+  },
+  "binding": {
+    "configMode": "feature",
+    "featureOffset": 0,
+    "featurePattern": "48 8B 05 ?? ?? ?? ?? 48 8B 8F 78 02 00 00 48 8B B0 F8 00 00 00 48 85 C9 74 29 48 8B 01 FF 50 38",
+    "feed": "",
+    "intervalMs": 80,
+    "kind": "pointer",
+    "module": "WHGame.DLL",
+    "offset": 0,
+    "offsets": [
+      8,
+      136,
+      2624,
+      1640,
+      1800
+    ],
+    "processName": "KingdomCome",
+    "scalar": "f32"
+  },
+  "repo": "testing"
+}
